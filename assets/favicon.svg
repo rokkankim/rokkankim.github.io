@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#0a0a0c"/>
+  <rect x="9" y="9" width="46" height="46" fill="none" stroke="#edeae4" stroke-width="1"/>
+  <text x="32" y="40" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="300" letter-spacing="1" fill="#edeae4" text-anchor="middle">RK</text>
+</svg>
