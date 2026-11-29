@@ -142,11 +142,57 @@
     });
   }
 
+
+  /* ------------------------------------------------------------------
+     Works tabs (media art / painting / object)
+     ------------------------------------------------------------------ */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panes = Array.prototype.slice.call(document.querySelectorAll(".pane"));
+
+  function showTab(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-tab") === id;
+      t.classList.toggle("is-on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panes.forEach(function (p) {
+      p.classList.toggle("is-on", p.getAttribute("data-pane") === id);
+    });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      showTab(t.getAttribute("data-tab"));
+      t.blur();
+    });
+    t.addEventListener("keydown", function (e) {
+      var i = tabs.indexOf(t);
+      var next = null;
+      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+        showTab(next.getAttribute("data-tab"));
+      }
+    });
+  });
+
+  // 다른 곳에서 특정 탭을 열도록: <a href="#works" data-open-tab="painting">
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-open-tab]"),
+    function (a) {
+      a.addEventListener("click", function () {
+        showTab(a.getAttribute("data-open-tab"));
+      });
+    }
+  );
+
   /* ------------------------------------------------------------------
      Lightbox
      ------------------------------------------------------------------ */
   var workButtons = Array.prototype.slice.call(
-    document.querySelectorAll("#worksGrid .work")
+    document.querySelectorAll(".tabpanes .work")
   );
   var lightbox = document.getElementById("lightbox");
   var lbImg = document.getElementById("lbImg");
@@ -181,11 +227,13 @@
       };
     }
 
-    lbIndex.textContent = pad(currentIndex + 1) + " / " + pad(workButtons.length);
+    var pane = el.closest(".pane");
+    var peers = pane ? Array.prototype.slice.call(pane.querySelectorAll(".work")) : workButtons;
+    lbIndex.textContent = pad(peers.indexOf(el) + 1) + " / " + pad(peers.length);
     lbTitle.textContent = d.title + ", " + d.year;
     lbMedium.textContent = ko ? d.mediaKo : d.mediaEn;
     lbDesc.textContent = ko ? d.descKo : d.descEn;
-    lbDims.textContent = d.dims;
+    lbDims.textContent = (ko ? d.dimsKo : d.dimsEn) || d.dimsEn || d.dims;
 
     if (d.link) {
       lbLink.href = d.link;
@@ -223,11 +271,20 @@
   });
 
   document.getElementById("lbClose").addEventListener("click", closeLightbox);
+  function step(dir) {
+    var pane = workButtons[currentIndex].closest(".pane");
+    var i = currentIndex;
+    do {
+      i = (i + dir + workButtons.length) % workButtons.length;
+    } while (i !== currentIndex && workButtons[i].closest(".pane") !== pane);
+    renderSlide(i);
+  }
+
   document.getElementById("lbPrev").addEventListener("click", function () {
-    renderSlide(currentIndex - 1);
+    step(-1);
   });
   document.getElementById("lbNext").addEventListener("click", function () {
-    renderSlide(currentIndex + 1);
+    step(1);
   });
 
   lightbox.addEventListener("click", function (e) {
@@ -239,8 +296,8 @@
   document.addEventListener("keydown", function (e) {
     if (lightbox.classList.contains("is-open")) {
       if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowRight") renderSlide(currentIndex + 1);
-      else if (e.key === "ArrowLeft") renderSlide(currentIndex - 1);
+      else if (e.key === "ArrowRight") step(1);
+      else if (e.key === "ArrowLeft") step(-1);
       else if (e.key === "Tab") {
         // keep focus inside the dialog
         var focusables = lightbox.querySelectorAll("button, a[href]");
