@@ -44,6 +44,7 @@
   --line: rgba(237, 234, 228, 0.14);
   --line-soft: rgba(237, 234, 228, 0.07);
   --accent: #9db4e8;
+  --blue: #5b8dff;
   --serif: "Instrument Serif", "Times New Roman", serif;
   --sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue",
@@ -190,15 +191,18 @@ html[data-lang="ko"] .series__aside p {
 .section + .section {
   border-top: 1px solid var(--line-soft);
 }
+/* Section labels 01–06: doubled type size, blue */
 .label {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  font-size: 0.6875rem;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  font-size: 1.375rem;
   font-weight: 400;
-  letter-spacing: 0.24em;
+  line-height: 1.24;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--fg-faint);
+  color: var(--blue);
   margin-bottom: clamp(2rem, 4vw, 3.5rem);
 }
 .label::before {
@@ -206,15 +210,20 @@ html[data-lang="ko"] .series__aside p {
   width: clamp(1.5rem, 4vw, 3.5rem);
   height: 1px;
   background: currentColor;
-  opacity: 0.6;
+  opacity: 0.5;
   flex: none;
 }
 .label .num {
-  color: var(--fg-faint);
-  opacity: 0.8;
+  color: var(--blue);
+  opacity: 1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.label > span {
+  min-width: 0;
 }
 html[data-lang="ko"] .label {
-  letter-spacing: 0.2em;
+  letter-spacing: 0.05em;
 }
 
 /* ---------- Type ---------- */
@@ -1003,6 +1012,62 @@ html[data-lang="ko"] .label {
   background: currentColor;
 }
 
+/* ---------- Painting: size-ordered grid ---------- */
+/* Big canvases get wide cells, small ones share a row, so scale reads at a glance. */
+.works--sized {
+  display: grid;
+  columns: auto;
+  align-items: start;
+  column-gap: clamp(0.9rem, 2.2vw, 2rem);
+  row-gap: clamp(1.75rem, 3.4vw, 3.25rem);
+}
+.works--lg {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.works--md {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.works--sm {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.works--sized .work {
+  margin-bottom: 0;
+}
+.works--sm .work__cap {
+  padding-top: 0.65rem;
+  margin-top: 0.65rem;
+}
+.works--sm .work__cap h3 {
+  font-size: 0.875rem;
+}
+.works--sm .work__meta {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+.wsizelabel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+}
+.wsizelabel::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+}
+.works--lg + .wsizelabel,
+.works--sized + .wsizelabel {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+html[data-lang="ko"] .wsizelabel {
+  letter-spacing: 0.14em;
+}
+
 /* ---------- Place sub-series ---------- */
 .place__grid {
   display: grid;
@@ -1492,6 +1557,9 @@ html[data-lang="ko"] .label {
   .works {
     columns: 2;
   }
+  .works--sm {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .cv {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1544,6 +1612,13 @@ html[data-lang="ko"] .label {
   .scroll-cue {
     display: none;
   }
+  .works--lg,
+  .works--md {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .works--sm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 @media (max-width: 640px) {
   body {
@@ -1562,6 +1637,27 @@ html[data-lang="ko"] .label {
   }
   .works {
     columns: 1;
+  }
+  .works--lg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .works--md {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .works--sm {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0.6rem;
+  }
+  .works--sm .work__cap {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .works--sm .work__cap h3 {
+    font-size: 0.8125rem;
+  }
+  .works--sm .work__meta,
+  .works--sm .work__label {
+    display: none;
   }
   .cv {
     grid-template-columns: minmax(0, 1fr);

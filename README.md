@@ -15,7 +15,7 @@ documents/rokkankim-homepage/
 ├─ script.js             언어 전환 · 작품 탭 · 라이트박스 · 모바일 메뉴
 ├─ assets/
 │  ├─ img/               대표 이미지·전시 전경
-│  │  └─ works/          포트폴리오 PDF에서 작품별로 추출한 이미지 85장
+│  │  └─ works/          포트폴리오 PDF·드라이브 원본에서 작품별로 모은 이미지 89장
 │  ├─ fonts/             Inter Tight(라틴) · Instrument Serif(인용) 웹폰트
 │  └─ favicon.svg
 └─ screenshots/          렌더링 확인용 스크린샷
@@ -29,7 +29,7 @@ documents/rokkankim-homepage/
 | 01 | Artist Statement & Practice | 작가 노트(영문 CV 원문 / 국문 포트폴리오 원문) + 프로필 사진 + 매체 태그 |
 | 02 | Residency | 진행 중인 《CHASE PROJECT VII : BEYOND BOUNDARIES》 (The Bank Art Foundation, Middletown, NY, 2026–2027) — 작가노트 바로 다음. 작품 페이지 링크(`https://bankartfoundation.org/exhibitions/?bmode=view&idx=174944366`) |
 | 03 | Series | 《SEA THE WALL》 연작 해설 + 메타 정보 + 전시 전경(DISSOLVE, 갤러리위 2025) |
-| 04 | Works | 작품 전체 75점을 세 탭으로 구분: **Media Art 49 · Painting 22 · Object 4** |
+| 04 | Works | 작품 전체 79점을 세 탭으로 구분: **Media Art 49 · Painting 26 · Object 4** |
 | 05 | CV & Exhibitions | 개인전·단체전·아트페어·수상/프로젝트·소장 5개 목록 + 전시 전경 5장 |
 | 06 | Contact | 이메일·인스타그램·거점 |
 
@@ -39,12 +39,17 @@ documents/rokkankim-homepage/
 - *Public Media & Commissions* 11점 — 서울역(2026), 광화문 해치마당(2026), G-STAR, 신라모노그램, BeComing Art × FuturaCanvas, 김포공항, VIDO 《SKYLINE TIDE》, COEX 파르나스, 더현대서울, 런던 아우터넷, 서울로미디어캔버스
 - *SEA THE WALL* 38점 — LED 작품 전체를 포트폴리오 순서(최신 우선)로. 하위 연작 THE WALL(2점)·LUMINWAVE(4점) 포함. 2023–2025
 
-**Painting (22)** — 《Place》 연작 전체. 최신 카탈로그 번호 순(30 → 1)
+**Painting (26)** — 《Place》 연작. 큰 캔버스부터 작은 캔버스 순(면적 내림차순)으로 나열하고, 크기대별로 열 수를 달리했습니다.
+- *Large* 5점 — 80P(145.5×112) 1점, 50F(116.8×90~91) 4점 → 데스크톱 2열
+- *Medium* 8점 — 50P·50S·30P·30S·20F → 데스크톱 3열
+- *Small* 13점 — 20S·10F·8F·6P → 데스크톱 5열(모바일 3열)
 
 **Object (4)**
 - *pure encounter* 1–4 (2025) — 콘크리트·레진 오브제
 
 > 2026-12-02: 조형(Object) 파트의 *Light objects — SPACE ODDITY* 10점은 작가 요청으로 제거했습니다(이미지 파일은 `assets/img/works/light-*.jpg`에 남아 있음). 따라서 전체 작품 수는 85점 → 75점입니다.
+>
+> 2026-12-02 (2차): 페인팅에 빠져 있던 《Place》 #11–#14(2024, 45.5×53.0cm, mixed media on canvas)를 작가 구글드라이브 `로칸킴/7월 업비트 원화 작품` 폴더의 원본 이미지에서 복원해 추가했습니다(22 → 26점, 전체 75 → 79점). 같은 폴더에 #15–#18 이미지는 없었습니다. 또 페인팅 탭을 크기순(대→소) 3그룹 그리드로 개편하고, 01–06 섹션 라벨을 2배 크기·블루로 바꿨습니다.
 
 ## 3. 기능
 
@@ -54,6 +59,7 @@ documents/rokkankim-homepage/
 - **규격 표기** — 국문은 cm, 영문은 `cm (in)` 병기. 예: `90 × 60 cm (35.4 × 23.6 in)`. 캔버스 호수(50F·30P 등)는 규격 뒤에 표기.
 - **이미지 비율** — 각 이미지는 원본 비율 그대로(가로 이미지는 가로로) 표시됩니다. 서울역 미디어 아트는 35,740 × 2,160 px 파노라마 비율.
 - **반응형** — 1440(데스크톱 3열) → 1180(2열) → 900(모바일 메뉴) → 640(1열).
+- **페인팅 크기순 그리드** — 큰 작품부터 면적 순으로 나열하고 크기대별로 열 수를 달리해(데스크톱 2 / 3 / 5열, 모바일 1 / 2 / 3열) 썸네일만 보고도 크기를 가늠할 수 있습니다. 각 묶음 앞에 Large / Medium / Small 라벨.
 - 접근성: 이미지 alt, 키보드 포커스, `prefers-reduced-motion` 대응.
 
 ## 4. 사실 근거
