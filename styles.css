@@ -1154,6 +1154,22 @@ html[data-lang="ko"] .label {
   margin-top: 2rem;
   max-width: 32rem;
 }
+.residency .residency__link {
+  margin-top: 1.75rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.residency .residency__link a {
+  color: var(--fg-dim);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.25rem;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.residency .residency__link a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
 
 .cv {
   display: grid;

@@ -27,9 +27,9 @@ documents/rokkankim-homepage/
 |---|------|------|
 | — | Hero | `ROKKAN KIM` / 《SEA THE WALL》, 한 줄 소개, 대표 비주얼(Sea the Wall 20) |
 | 01 | Artist Statement & Practice | 작가 노트(영문 CV 원문 / 국문 포트폴리오 원문) + 프로필 사진 + 매체 태그 |
-| 02 | Residency | 진행 중인 《CHASE PROJECT VII : BEYOND BOUNDARIES》 (The Bank Art Foundation, Middletown, NY, 2026–2027) — 작가노트 바로 다음 |
+| 02 | Residency | 진행 중인 《CHASE PROJECT VII : BEYOND BOUNDARIES》 (The Bank Art Foundation, Middletown, NY, 2026–2027) — 작가노트 바로 다음. 작품 페이지 링크(`https://bankartfoundation.org/exhibitions/?bmode=view&idx=174944366`) |
 | 03 | Series | 《SEA THE WALL》 연작 해설 + 메타 정보 + 전시 전경(DISSOLVE, 갤러리위 2025) |
-| 04 | Works | 작품 전체 85점을 세 탭으로 구분: **Media Art 49 · Painting 22 · Object 14** |
+| 04 | Works | 작품 전체 75점을 세 탭으로 구분: **Media Art 49 · Painting 22 · Object 4** |
 | 05 | CV & Exhibitions | 개인전·단체전·아트페어·수상/프로젝트·소장 5개 목록 + 전시 전경 5장 |
 | 06 | Contact | 이메일·인스타그램·거점 |
 
@@ -41,9 +41,10 @@ documents/rokkankim-homepage/
 
 **Painting (22)** — 《Place》 연작 전체. 최신 카탈로그 번호 순(30 → 1)
 
-**Object (14)**
+**Object (4)**
 - *pure encounter* 1–4 (2025) — 콘크리트·레진 오브제
-- *Light objects — SPACE ODDITY* 10점 (2026) — 《Requiem for Light》(히피한남, 서울, 2026)의 조형 라이트 워크
+
+> 2026-12-02: 조형(Object) 파트의 *Light objects — SPACE ODDITY* 10점은 작가 요청으로 제거했습니다(이미지 파일은 `assets/img/works/light-*.jpg`에 남아 있음). 따라서 전체 작품 수는 85점 → 75점입니다.
 
 ## 3. 기능
 
