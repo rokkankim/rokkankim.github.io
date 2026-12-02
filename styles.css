@@ -1038,6 +1038,10 @@ html[data-lang="ko"] .label {
   display: flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
+}
+.works--sized .work__frame::after {
+  display: none;
 }
 .works--sized .work__frame img {
   width: 100%;
